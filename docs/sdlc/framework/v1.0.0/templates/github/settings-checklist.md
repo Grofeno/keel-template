@@ -1,0 +1,66 @@
+# GitHub settings checklist
+
+Apply the organization part once and the repository part to every new repository. Creating a repository from a template does not configure its settings for you, so check each one.
+Labels can change. If one is missing, look for the closest option and note it.
+
+## Organization
+
+**Authentication security**
+- [ ] Owners have 2FA and saved recovery codes
+- [ ] Two-factor authentication required; secure methods only, if nobody depends on SMS
+
+**Member privileges**
+- [ ] Base permissions: No permission
+- [ ] Repository creation: off for members
+- [ ] Changing visibility, deleting and transferring repositories: off for members
+- [ ] Team creation: off for members
+
+**Actions**
+- [ ] Organization actions, plus those created by GitHub; add others one by one
+- [ ] Actions pinned to a full commit SHA
+- [ ] Fork pull requests: approval for all external contributors
+- [ ] Workflow token: read-only
+- [ ] Actions cannot create or approve pull requests
+
+**Third-party access**
+- [ ] OAuth app access restricted
+- [ ] Fine-grained tokens need approval; classic tokens blocked
+
+**Security**
+- [ ] "GitHub recommended" configuration is the default for new public repositories
+
+**General**
+- [ ] Display name, description, picture and contact set
+- [ ] Default branch `main`
+- [ ] Issue types: Epic, Story, Task, Bug, Feature, Spike
+- [ ] Project board created
+
+## Every repository
+
+**General**
+- [ ] Description, topics and website set
+- [ ] Wiki off; Discussions off unless used; Issues on
+- [ ] Squash merge only, with the pull request title as the commit message
+- [ ] Always suggest updating branches; allow auto-merge; delete branches after merge
+
+**Ruleset for the default branch** (Active, empty bypass list)
+- [ ] Restrict deletions
+- [ ] Block force pushes
+- [ ] Require linear history
+- [ ] Require a pull request: 0 approvals when alone, 1 or more with a team
+- [ ] Require conversations to be resolved
+- [ ] Require status checks, adding each one once it exists and has run
+
+**Ruleset for tags `v*`** (Active, empty bypass list)
+- [ ] Restrict updates and deletions, so released versions cannot change
+
+**Security**
+- [ ] Dependabot alerts, secret scanning and push protection are on
+- [ ] Private vulnerability reporting is on
+- [ ] CodeQL is on, once there is code in a supported language
+
+**Files**
+- [ ] README, LICENSE and `.gitignore` are right for this repository
+
+**Prove it**
+- [ ] A direct push to `main` is rejected

@@ -1,0 +1,32 @@
+name: Feature request
+description: A problem worth solving
+type: Feature
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: "Who has it, when it happens, and what they do today"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Optional. The problem matters more.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: "Given, when, then. Leave empty if you are not sure."
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
+    validations:
+      required: false
