@@ -22,7 +22,6 @@ Closes #
 ## Checklist
 Check each item, or write N/A next to it.
 
-- [ ] I reviewed my own diff
 - [ ] Tests added or updated
 - [ ] Docs updated
 - [ ] Security and personal data considered
