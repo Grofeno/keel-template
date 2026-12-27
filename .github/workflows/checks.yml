@@ -11,7 +11,7 @@ permissions:
 jobs:
   pr:
     name: PR
-    uses: Grofeno/.github/.github/workflows/pr-check.yml@1b61396adb7448d3ef4756fb6b36a993605e7ae7
+    uses: Grofeno/.github/.github/workflows/pr-check.yml@6fecb235458b4d9292f210536f988026f6ee90ce
 
   framework:
     name: Framework
