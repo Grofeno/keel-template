@@ -37,7 +37,7 @@ With one, open any tool that reads `AGENTS.md` and say "start". It follows `agen
 2. Every phase leaves artifacts someone else could pick up.
 3. Do it by hand once, understand it, then automate it.
 4. Every significant decision gets an ADR: context, options, decision, consequences.
-5. All work traces: ticket -> branch -> commits -> PR -> release.
+5. Work traces: ticket -> branch -> commits -> PR -> release. A ticket is required for features, fixes and breaking changes; other small changes can start at the branch.
 6. If a role or practice cannot be done for real, simulate it once, label it **simulated**, and move on.
 7. Findings without outside evidence are labeled **unvalidated**.
 8. Every gate includes a gap check: what did we need that this playbook did not mention? Record it under "Framework gaps" in the profile, so the next version includes it.
@@ -47,7 +47,7 @@ With one, open any tool that reads `AGENTS.md` and say "start". It follows `agen
 
 Override any of these in `project-profile.md`.
 
-- **Branches:** trunk-based and short-lived, named after Conventional Branch: `feat/12-short-name`, where `12` is the ticket ID in whatever format the tracker links.
+- **Branches:** trunk-based and short-lived, named after Conventional Branch: `feat/12-short-name`, where `12` is the ticket ID in whatever format the tracker links, left out when there is no ticket (`docs/fix-typo`).
 - **Commits and PR titles:** Conventional Commits: `type(scope): description`
   - Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci`, `chore`
   - `fix` bumps patch, `feat` bumps minor, `!` or a `BREAKING CHANGE:` footer bumps major
@@ -571,7 +571,7 @@ Local hooks give fast feedback but can be skipped. Required CI checks are what a
 | Commit message format | On commit | Yes | 0 |
 | Branch name | On push | Yes | 0 |
 | PR title format | - | Yes. With squash merge it becomes the final commit. | 0 |
-| PR description: sections filled in, ticket linked | - | Yes | 0 |
+| PR description: sections filled in; ticket linked for `feat`, `fix` and breaking changes | - | Yes | 0 |
 | No secrets | On commit | Yes, plus push protection | 0 |
 | Released framework versions unchanged | - | Yes | 0 |
 | Issue format | - | Forms with required fields | 0 |

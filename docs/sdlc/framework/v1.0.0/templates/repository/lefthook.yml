@@ -1,0 +1,15 @@
+# Fast local checks. Needs lefthook and gitleaks. Run "lefthook install" once per clone.
+pre-commit:
+  commands:
+    secrets:
+      run: gitleaks git --pre-commit --staged --redact
+
+commit-msg:
+  commands:
+    message:
+      run: sh scripts/check-format.sh commit-msg {1}
+
+pre-push:
+  commands:
+    branch:
+      run: sh scripts/check-format.sh branch

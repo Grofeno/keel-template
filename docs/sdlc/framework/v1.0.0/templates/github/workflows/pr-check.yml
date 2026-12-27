@@ -1,0 +1,118 @@
+# Reusable pull request checks. Call it from a repository's checks.yml on:
+#   pull_request: { types: [opened, edited, reopened, synchronize] }
+# The format rules match scripts/check-format.sh in the project template.
+name: PR check
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check title, branch and description
+        shell: bash
+        env:
+          # PR text is untrusted: pass it as data, never inside the script.
+          TITLE: ${{ github.event.pull_request.title }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          BODY: ${{ github.event.pull_request.body }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+        run: |
+          failed=0
+          fail() { echo "::error::$1"; failed=1; }
+
+          types='feat|fix|docs|refactor|test|perf|build|ci|chore'
+          title_re="^($types)(\([a-z0-9._/-]+\))?!?: [^ ].*$"
+          branch_re="^($types)/(([A-Z][A-Z0-9]*-)?[0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$"
+
+          [[ $TITLE =~ $title_re ]] ||
+            fail "Title must be 'type(scope): description', for example 'fix(api): handle empty input'. Types: ${types//|/, }. Edit the title."
+
+          if [[ $AUTHOR_TYPE != Bot ]]; then
+            [[ $BRANCH =~ $branch_re ]] ||
+              fail "Branch must be 'type/short-name', with the issue number if there is one: 'feat/12-export-csv', 'docs/fix-typo'. Rename it and open a new pull request."
+
+            # Drop carriage returns and HTML comments, so template hints do not count as content.
+            body=$(printf '%s\n' "$BODY" | tr -d '\r' | awk '
+              {
+                line = $0; out = ""
+                while (line != "") {
+                  if (inside) {
+                    i = index(line, "-->")
+                    if (!i) break
+                    line = substr(line, i + 3); inside = 0
+                  } else {
+                    i = index(line, "<!--")
+                    if (!i) { out = out line; break }
+                    out = out substr(line, 1, i - 1); line = substr(line, i + 4); inside = 1
+                  }
+                }
+                print out
+              }')
+
+            section() {
+              printf '%s\n' "$body" | awk -v head="## $1" '
+                /^## / { found = ($0 == head); next }
+                found'
+            }
+
+            link_re='^[[:space:]]*(close[sd]?|fix(es|ed)?|resolve[sd]?):?[[:space:]]+([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)?#[0-9]+'
+            # Only changes that reach users need an issue.
+            if [[ $TITLE =~ ^(feat|fix)[\(!:] || $TITLE =~ ^[a-z]+(\([^\)]*\))?!: ]]; then
+              printf '%s\n' "$body" | grep -qiE "$link_re" ||
+                fail "feat, fix and breaking changes need an issue. Link it on its own line, for example 'Closes #12'."
+            fi
+
+            for name in 'What and why' 'How it was tested' 'Risk and rollback'; do
+              section "$name" | grep -viE "$link_re|^[[:space:]]*closes[[:space:]]+#[[:space:]]*$" | grep -qE '[[:alnum:]]' ||
+                fail "Fill in the '## $name' section."
+            done
+
+            section 'Type' | grep -qiE '^[[:space:]]*- \[x\]' ||
+              fail "Check at least one box under '## Type'."
+
+            checklist=$(section 'Checklist')
+            printf '%s\n' "$checklist" | grep -qiE '^[[:space:]]*- \[[ x]\]' ||
+              fail "Keep the '## Checklist' section from the pull request template."
+            if printf '%s\n' "$checklist" | grep -E '^[[:space:]]*- \[ \]' | grep -qvi 'N/A'; then
+              fail "Under '## Checklist', check each item or write N/A next to it."
+            fi
+          fi
+
+          exit $failed
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan the pull request's commits
+        shell: bash
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          file="gitleaks_${VERSION}_linux_x64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/${file}"
+          echo "${SHA256}  ${file}" | sha256sum -c -
+          tar -xzf "$file" gitleaks
+          ./gitleaks git --redact --verbose --log-opts="${BASE}..${HEAD}" "$GITHUB_WORKSPACE" || {
+            echo "::error::Possible secret found. Revoke it first, then remove it from every commit on the branch."
+            exit 1
+          }

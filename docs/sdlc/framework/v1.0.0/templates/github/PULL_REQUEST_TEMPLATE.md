@@ -3,6 +3,7 @@
 ## What and why
 <!-- What changes, and what problem it solves. -->
 
+<!-- Required for feat, fix and breaking changes. Otherwise delete the line if there is no issue. -->
 Closes #
 
 ## Type

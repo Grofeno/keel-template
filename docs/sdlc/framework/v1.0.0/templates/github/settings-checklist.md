@@ -2,6 +2,11 @@
 
 Apply the organization part once and the repository part to every new repository. Creating a repository from a template does not configure its settings for you, so check each one.
 Labels can change. If one is missing, look for the closest option and note it.
+After saving, reload or read the setting back to confirm it applied.
+
+## Your account
+- [ ] Email kept private, and pushes that expose it blocked
+- [ ] Git uses the noreply address, and the signing key includes it
 
 ## Organization
 
@@ -34,6 +39,7 @@ Labels can change. If one is missing, look for the closest option and note it.
 - [ ] Default branch `main`
 - [ ] Issue types: Epic, Story, Task, Bug, Feature, Spike
 - [ ] Project board created
+- [ ] Default labels for new repositories set
 
 ## Every repository
 
