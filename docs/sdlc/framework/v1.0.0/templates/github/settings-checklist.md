@@ -32,7 +32,7 @@ After saving, reload or read the setting back to confirm it applied.
 - [ ] Fine-grained tokens need approval; classic tokens blocked
 
 **Security**
-- [ ] "GitHub recommended" configuration is the default for new public repositories
+- [ ] A security configuration is the default for new public repositories, with Dependabot alerts, secret scanning, push protection and private vulnerability reporting on. "GitHub recommended" may leave some unset; if so, create a custom one.
 
 **General**
 - [ ] Display name, description, picture and contact set
@@ -40,13 +40,13 @@ After saving, reload or read the setting back to confirm it applied.
 - [ ] Issue types: Epic, Story, Task, Bug, Feature, Spike
 - [ ] `.github` repository with community files, PR and issue templates and the shared PR check; for a new organization, adapt an existing one
 - [ ] Project board created
-- [ ] Default labels for new repositories set
+- [ ] Default labels for new repositories include `needs-triage` and `needs-info`, which the issue forms apply
 
 ## Every repository
 
 **General**
 - [ ] Description, topics and website set
-- [ ] Wiki off; Discussions off unless used; Issues on
+- [ ] Wiki on or off by choice; Discussions off unless used; Issues on
 - [ ] Squash merge only, with the pull request title as the commit message
 - [ ] Always suggest updating branches; allow auto-merge; delete branches after merge
 
@@ -56,7 +56,7 @@ After saving, reload or read the setting back to confirm it applied.
 - [ ] Require linear history
 - [ ] Require a pull request: 0 approvals when alone, 1 or more with a team
 - [ ] Require conversations to be resolved
-- [ ] Require status checks, adding each one once it exists and has run
+- [ ] Require status checks, adding each one once it exists and has run: `PR / Format` and `PR / Secrets`, plus `Framework` where the framework is. Add them to this ruleset, not a new one.
 
 **Ruleset for tags `v*`** (Active, empty bypass list)
 - [ ] Restrict updates and deletions, so released versions cannot change
@@ -68,6 +68,12 @@ After saving, reload or read the setting back to confirm it applied.
 
 **Files**
 - [ ] README, LICENSE and `.gitignore` are right for this repository
+
+**Labels**, when the project reaches Foundations. Priority, status and size are project fields, never labels.
+- [ ] Pull requests, for release notes: `type: feature`, `type: bug`, `type: docs`, `type: chore`, `type: security`
+- [ ] Changes needing care: `breaking`, `dependencies`
+- [ ] Areas, applied from changed paths: `area: app`, `area: infra`, `area: ci`
+- [ ] Triage: `needs-triage`, `needs-info`
 
 **Prove it**
 - [ ] A direct push to `main` is rejected
