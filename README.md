@@ -8,7 +8,8 @@ It works with any stack, by hand or with an AI agent.
 ## Start a project
 1. Select **Use this template**, then **Create a new repository**.
 2. Apply the repository part of the [settings checklist](docs/sdlc/framework/v1.0.0/templates/github/settings-checklist.md). Settings need checking in every new repository.
-3. Begin:
+3. In each clone, install `lefthook` and `gitleaks`, then run `lefthook install`.
+4. Begin:
    - **By hand:** follow the [playbook](docs/sdlc/framework/v1.0.0/playbook.md).
    - **With an AI agent:** open the repository in a tool that reads `AGENTS.md` and say "start".
 

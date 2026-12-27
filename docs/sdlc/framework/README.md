@@ -9,7 +9,7 @@ It does not depend on a product, stack, vendor or AI assistant.
 |---|---|---|
 | `playbook.md` | The process | Yes |
 | `project-profile.template.md` | Starting point for each project's own choices | Yes |
-| `templates/` | Blank documents, PR and issue templates | Yes |
+| `templates/` | Blank documents and settings checklists | Yes |
 | `agent-protocol.md` | How an AI agent runs the process, in any tool | No |
 | `addons/` | Model names and commands per tool | No |
 
