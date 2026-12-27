@@ -16,7 +16,7 @@ Do this when the engineer asks to start, continue, initialize or work on the pro
 - Record decisions and progress in the repository or tickets. The chat is not the record.
 - Say what you verified and what you did not. Do not invent evidence, users or results.
 - Never commit, push or open a pull request until the engineer has seen the diff and approved it. Approval covers that diff only. Ask again if it changes.
-- Merge only when the engineer asks, for the pull request they name.
+- Open the pull request and wait. Never merge before the engineer has reviewed it, and only the pull request they name.
 - The engineer changes repository and organization settings. The agent edits files.
 - One step at a time: report the result and wait before starting the next.
 - If a fix means changing the design or deleting files, propose it first.
