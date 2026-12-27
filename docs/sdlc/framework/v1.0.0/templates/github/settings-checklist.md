@@ -38,6 +38,7 @@ After saving, reload or read the setting back to confirm it applied.
 - [ ] Display name, description, picture and contact set
 - [ ] Default branch `main`
 - [ ] Issue types: Epic, Story, Task, Bug, Feature, Spike
+- [ ] `.github` repository with community files, PR and issue templates and the shared PR check; for a new organization, adapt an existing one
 - [ ] Project board created
 - [ ] Default labels for new repositories set
 

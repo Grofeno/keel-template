@@ -525,8 +525,8 @@ Ready to use in this version's `templates/` folder. Copy one to the location in 
 | 9 onward | `release`, `postmortem` |
 | Every gate | `gate` |
 
-Community files, PR and issue templates, and a settings checklist are in a subfolder per platform, such as `templates/github/`.
-`templates/repository/` holds the files every new repository starts with.
+Settings checklists are in a subfolder per platform, such as `templates/github/`.
+Other files are not copied here. The starting files of a new repository are the project template itself; community files, PR and issue templates and shared workflows live in the organization's `.github` repository.
 
 Every document starts with a title, status (draft, accepted or replaced), owner role and last review date.
 
